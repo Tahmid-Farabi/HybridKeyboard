@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.hybridkeyboard'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.hybridkeyboard.ime'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            // Fixed project keystore so every build has the same signature (updates install over old versions).
+            storeFile file('../keystore/hybridkeyboard.jks')
+            storePassword 'hybridkeyboard'
+            keyAlias 'hybridkeyboard'
+            keyPassword 'hybridkeyboard'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    androidResources {
+        noCompress 'txt', 'tsv'
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = 'HybridKeyboard.apk'
+        }
+    }
+}
