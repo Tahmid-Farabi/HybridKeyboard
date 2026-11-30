@@ -33,6 +33,18 @@ final class PopupOverlay extends View {
         setLayerType(LAYER_TYPE_SOFTWARE, null);
     }
 
+    /**
+     * Never ask for more height than the keyboard itself. Without this, Android gives this
+     * full-size layer the whole screen height, which made the keyboard fill the screen with
+     * the keys pinned to the top. The parent FrameLayout re-measures it to the keyboard's
+     * exact height afterwards, so the preview bubbles still have room to draw.
+     */
+    @Override protected void onMeasure(int wSpec, int hSpec) {
+        int w = MeasureSpec.getSize(wSpec);
+        int h = MeasureSpec.getMode(hSpec) == MeasureSpec.EXACTLY ? MeasureSpec.getSize(hSpec) : 0;
+        setMeasuredDimension(w, h);
+    }
+
     @Override public boolean onTouchEvent(android.view.MotionEvent event) { return false; }
 
     void setTextSize(float px) { textSize = px; }
