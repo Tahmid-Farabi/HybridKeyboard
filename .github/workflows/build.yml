@@ -26,6 +26,8 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
       - name: Make sure the Android SDK pieces exist
         run: |
           yes | sdkmanager --licenses > /dev/null || true
