@@ -28,10 +28,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-      - name: Make sure the Android SDK pieces exist
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+          log-accepted-android-sdk-licenses: false
 
       - name: Run logic tests (Bangla engine, dictionary, emoji search)
         run: |
@@ -49,7 +48,7 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           echo "== signature =="; "$BT/apksigner" verify --verbose --print-certs "$APK"
           echo "== manifest =="; "$BT/aapt" dump badging "$APK" | grep -E "package:|sdkVersion|targetSdk|uses-permission" || true
-          echo "== IME service registration =="; "$BT/aapt" dump xmltree "$APK" AndroidManifest.xml | grep -E "BIND_INPUT_METHOD|android.view.InputMethod|android.view.im" 
+          echo "== IME service registration =="; "$BT/aapt" dump xmltree "$APK" AndroidManifest.xml | grep -E "BIND_INPUT_METHOD|android.view.InputMethod|android.view.im"
           "$BT/aapt" dump xmltree "$APK" AndroidManifest.xml | grep -q "android.view.InputMethod"
           "$BT/aapt" dump xmltree "$APK" AndroidManifest.xml | grep -q "BIND_INPUT_METHOD"
           cp "$APK" HybridKeyboard.apk
